@@ -1,0 +1,140 @@
+/* Trafikkotten. Sized for an iPad first; everything scales with the screen. */
+:root {
+  --bg: #f3f6ee;
+  --ink: #1d2a22;
+  --brand: #2f6f4f;
+  --brand-dark: #1d4a33;
+  --right: #1f8a5a;
+  --wrong: #b8601f;
+  --glow: #ffb020;
+  --card: #ffffff;
+  --unit: clamp(14px, 2.4vmin, 24px);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--unit);
+  color: var(--ink);
+  background: var(--bg);
+  touch-action: manipulation;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+.app {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--unit) * 0.6);
+  padding: calc(var(--unit) * 0.6 + env(safe-area-inset-top)) calc(var(--unit) + env(safe-area-inset-right))
+           calc(var(--unit) * 0.6 + env(safe-area-inset-bottom)) calc(var(--unit) + env(safe-area-inset-left));
+  max-width: 1200px;
+  margin: 0 auto;
+}
+/* Kotten, Skolappar's home button, floats in the top left corner: the bar starts 88 px from the safe edge */
+.bar { display: flex; align-items: center; gap: var(--unit); min-height: 64px; padding-left: max(0px, calc(88px - var(--unit))); flex: none; }
+.progress { flex: 1; height: 0.9em; border-radius: 99px; background: #d7dccd; overflow: hidden; }
+.progress-fill { height: 100%; width: 0; border-radius: 99px; background: var(--right); transition: width 0.3s; }
+
+.screen { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--unit) * 0.8); text-align: center; min-height: 0; }
+.screen[hidden] { display: none; }
+#start { overflow-y: auto; justify-content: safe center; padding-bottom: var(--unit); }
+h1, h2 { margin: 0; font-size: 2.2em; line-height: 1.1; color: var(--brand-dark); }
+.stars { margin: 0; font-size: 2.4em; letter-spacing: 0.1em; color: #e0a100; min-height: 1.2em; }
+
+button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; background: none; padding: 0; }
+button:focus-visible { outline: 0.2em solid var(--brand); outline-offset: 0.15em; }
+.primary {
+  min-height: 88px; min-width: 160px; padding: 0.2em 1.4em; border-radius: 99px;
+  font-size: 2.4em; font-weight: 800; color: #fff; background: var(--brand);
+  box-shadow: 0 0.18em 0 var(--brand-dark);
+}
+.primary:active { transform: translateY(0.12em); box-shadow: 0 0.06em 0 var(--brand-dark); }
+.icon-button { width: 60px; height: 60px; flex: none; border-radius: 50%; font-size: 1.5em; background: var(--card); box-shadow: 0 2px 6px rgb(0 0 0 / 0.15); }
+
+/* start */
+.kotten-hello { width: min(30vmin, 180px); flex: none; }
+.kotten-hello img { width: 100%; display: block; }
+.start-scene { width: min(70vw, 46vh, 380px); flex: none; border-radius: 18px; overflow: hidden; box-shadow: 0 2px 10px rgb(0 0 0 / 0.12); }
+.start-scene svg { display: block; width: 100%; height: auto; }
+.facts { margin: 0; font-size: 0.85rem; opacity: 0.75; max-width: 32rem; }
+.adult { margin: 0.25rem auto 0; max-width: 40rem; width: 100%; text-align: left; background: #fff; border-radius: 14px; padding: 0.5rem 1rem; box-shadow: 0 1px 4px rgba(0,0,0,.08); font-size: 0.9rem; line-height: 1.45; -webkit-user-select: text; user-select: text; }
+.adult summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: 0.5em; list-style: none; }
+.adult summary::-webkit-details-marker { display: none; }
+.adult summary::before { content: '▸'; transition: transform 0.2s; }
+.adult[open] summary::before { transform: rotate(90deg); }
+.adult p, .adult ul { margin: 0.5rem 0; }
+.adult ul { padding-left: 1.2rem; }
+.version { margin: 0; font-size: 0.75rem; opacity: 0.6; }
+
+/* a task */
+#task { justify-content: flex-start; }
+.question { display: flex; align-items: center; gap: calc(var(--unit) * 0.6); width: 100%; max-width: 900px; flex: none; }
+.buddy { width: clamp(72px, 13vmin, 120px); height: auto; flex: none; transition: transform 0.2s; }
+.buddy.drop-ready { transform: scale(1.18); filter: drop-shadow(0 0 10px var(--glow)); }
+.prompt { margin: 0; font-size: 0.85em; text-align: left; opacity: 0.8; line-height: 1.3; flex: 1; min-width: 0; }
+.speak { width: 72px; height: 72px; font-size: 1.8em; }
+.feedback { margin: 0; min-height: 1.4em; font-size: 1.1em; font-weight: 600; flex: none; }
+
+.stage { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+.cards { display: flex; gap: calc(var(--unit) * 1.2); justify-content: center; align-items: center; flex-wrap: wrap; width: 100%; }
+.card {
+  position: relative; width: min(42vw, 46vh, 330px); aspect-ratio: 1; border-radius: 24px; background: var(--card);
+  box-shadow: 0 0.25em 0 #cfd6c4, 0 2px 10px rgb(0 0 0 / 0.08); display: grid; place-items: center; padding: 6%;
+  touch-action: none; transition: transform 0.15s, opacity 0.2s;
+}
+.cards.n3 .card { width: min(29vw, 40vh, 290px); }
+@media (orientation: portrait) {
+  .cards.n2 { flex-direction: column; }
+  .cards.n2 .card { width: min(64vw, 31vh, 340px); }
+  .cards.n3 .card { width: min(42vw, 28vh, 300px); }
+}
+.card > img, .card > svg { position: absolute; left: 6%; top: 6%; width: 88%; height: 88%; object-fit: contain; pointer-events: none; display: block; }
+.card:active { transform: scale(0.97); }
+.card .mark { position: absolute; right: 6%; top: 4%; font-size: 2em; font-weight: 900; line-height: 1; }
+.card.right { outline: 0.3em solid var(--right); }
+.card.right .mark { color: var(--right); }
+.card.wrong { opacity: 0.45; }
+.card.wrong .mark { color: var(--wrong); }
+.card.show { outline: 0.3em solid var(--glow); animation: pulse 1.1s ease-in-out infinite; }
+.card.lifted { opacity: 0.35; }
+.ghost { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; opacity: 0.92; }
+.cards.wide .card { aspect-ratio: 4 / 3; width: min(44vw, 60vh, 440px); padding: 0; }
+.cards.wide .card > img { left: 3%; top: 4%; width: 94%; height: 92%; }
+@media (orientation: portrait) { .cards.wide .card { width: min(82vw, 36vh, 480px); } }
+/* the reflex task is at night: the dark clothes disappear, the reflex vest shines */
+.cards.dark .card { background: radial-gradient(circle at 50% 30%, #3a4566, #141a2c 70%); box-shadow: 0 0.25em 0 #0c101c; }
+.cards.dark .card[data-id="morkt-barn"] img { filter: brightness(0.35) saturate(0.6); }
+.cards.dark .card .shine { position: absolute; left: 14%; top: 22%; font-size: 1.6em; color: #fff7c0; animation: twinkle 1.6s ease-in-out infinite; }
+.cards.dark .mark { color: #fff; }
+
+/* the street scenes */
+.scene { position: relative; width: min(100%, calc((100dvh - 290px) * 4 / 3), 860px); aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; box-shadow: 0 2px 10px rgb(0 0 0 / 0.12); }
+.scene .street { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.scene > img, .scene > button, .scene > div { position: absolute; }
+.hit { border-radius: 20px; }
+.hit.glow, .lamp-hit.glow { box-shadow: 0 0 0 0.25em var(--glow), 0 0 1.2em var(--glow); animation: pulse 1.1s ease-in-out infinite; }
+.arrow { display: flex; align-items: center; justify-content: center; gap: 0.1em; background: #fff; box-shadow: 0 0.2em 0 #b8b4a8; font-size: 1.5em; }
+.arrow b { color: var(--brand); font-size: 1.2em; }
+.pair { object-fit: contain; transition: transform 1.6s ease-in-out; transform-origin: 50% 100%; pointer-events: none; }
+.pair.crossing { transform: translateY(-118%) scale(0.72); }
+.car { object-fit: contain; pointer-events: none; }
+.car.driving { left: -35% !important; transition: left 3s linear; }
+.car.gone { visibility: hidden; }
+.cone { pointer-events: none; opacity: 0; transition: opacity 0.3s; }
+.cone.on { opacity: 1; background: radial-gradient(ellipse at 50% 100%, rgb(255 236 150 / 0.55), transparent 70%); }
+
+/* the end of a round */
+.reward { width: min(42vmin, 260px); flex: none; }
+.reward img { width: 100%; display: block; animation: hop 0.9s ease-out 2; }
+.again { font-size: 2.8em; }
+
+.wiggle { animation: wiggle 0.5s; }
+@keyframes wiggle { 20% { transform: rotate(-6deg); } 40% { transform: rotate(6deg); } 60% { transform: rotate(-4deg); } 80% { transform: rotate(3deg); } }
+@keyframes pulse { 50% { transform: scale(1.05); } }
+@keyframes twinkle { 50% { opacity: 0.4; transform: scale(0.8); } }
+@keyframes hop { 40% { transform: translateY(-12%); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

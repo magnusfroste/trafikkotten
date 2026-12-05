@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- On skolappar.org Kotten, Skolappar's home button, floats at the top left: the 80 × 80 px there stay
+       empty (style.css, .bar). -->
+  <title>Trafikkotten – säker i trafiken</title>
+  <meta name="description" content="Följ med Kotten ut i trafiken: grön och röd gubbe, titta åt vänster och höger, reflex, hjälm och bilbarnstol – för barn 3–5 år, tillsammans med en vuxen.">
+  <meta name="theme-color" content="#2f6f4f">
+  <!-- The revision: raise both with every change that goes live; the start screen shows them (app.js) -->
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-05">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <header class="bar">
+      <div class="progress" role="progressbar" aria-label="Hur långt du har kommit" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+        <div class="progress-fill" id="progress"></div>
+      </div>
+      <button class="icon-button" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <!-- Start: Kotten and one big button, nothing to read first -->
+    <section class="screen" id="start">
+      <button class="kotten-hello" id="hello" type="button" aria-label="Kotten säger hej">
+        <img src="kotten/hej.svg" alt="">
+      </button>
+      <div class="start-scene" id="start-scene" aria-hidden="true"></div>
+      <h1 id="title">Trafikkotten</h1>
+      <button class="primary play" id="play" type="button" aria-label="Spela">▶</button>
+      <p class="facts">Förskola, 3–5 år. Trafik och säkerhet – alltid tillsammans med en vuxen. En runda är fem små uppgifter.</p>
+      <details class="adult" id="adult">
+        <summary>För vuxna</summary>
+        <p><b>Vad barnet övar:</b> att vara trygg och ta ansvar för sig själv i trafiken – grön och röd gubbe vid övergångsstället (gubben som går sitter längst ner, gubben som står still högst upp), att stanna, titta och lyssna åt vänster, höger och vänster igen, att synas i mörkret med reflex, hjälm på cykeln, bilbarnstol och bälte i bilen, att gå på trottoaren och att leka där det inte kör bilar.</p>
+        <p><b>Lpfö 18:</b> appen stödjer målen att barnet utvecklar förmåga att ta ansvar för sina egna handlingar och sin omgivning, förståelse för sin egen delaktighet i samhället och för hur olika val i vardagen kan påverka hälsa och säkerhet, samt förmåga att lyssna, uttrycka sig och samtala om det de ser.</p>
+        <p><b>Prata om det tillsammans:</b></p>
+        <ul>
+          <li>Gå samma väg på riktigt: stanna vid kanten, säg ”vänster, höger, vänster” högt och titta tillsammans.</li>
+          <li>Fråga: ”Var sitter den gröna gubben – högst upp eller längst ner?” Barn som ser färger olika känner igen gubben på formen och platsen.</li>
+          <li>Prova reflexen i mörkret med en ficklampa hemma eller på förskolan – den lyser när ljuset träffar den.</li>
+        </ul>
+        <p>Allt läses upp och visas med bilder; texten på skärmen är för dig. Ett fel kostar ingenting: barnet får en vänlig ledtråd, och efter två försök visar Kotten det säkra valet. Appen visar inga olyckor.</p>
+        <p>Inga konton, ingen reklam och inga uppgifter om barnet. Bara ljudinställningen och hur långt barnet har kommit sparas, på den här enheten.</p>
+        <p>Bilder: Shipholm (draw). Kotten: Skolappar. <span id="attribution">Voice: OmniVoice (k2-fsa, CC BY-NC). Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved.</span></p>
+      </details>
+      <p class="version" id="version"></p>
+      <p class="version">Röst: OmniVoice · CC BY-NC</p>
+    </section>
+
+    <!-- A task: Kotten, the line again, then the pictures or the street -->
+    <section class="screen" id="task" hidden>
+      <div class="question">
+        <img class="buddy" id="buddy" src="kotten/granskar.svg" alt="Kotten">
+        <button class="icon-button speak" id="speak" type="button" aria-label="Lyssna igen">🗣️</button>
+        <p class="prompt" id="prompt"></p>
+      </div>
+      <div class="stage" id="stage"></div>
+      <p class="feedback" id="feedback" aria-live="assertive"></p>
+    </section>
+
+    <!-- The end of a round: Kotten cheers, stars, once more? -->
+    <section class="screen" id="done" hidden>
+      <div class="reward" id="reward" aria-hidden="true"><img src="kotten/jublar.svg" alt=""></div>
+      <p class="stars" id="result" aria-label="Fem stjärnor"></p>
+      <h2 id="done-title">Hurra!</h2>
+      <button class="primary again" id="again" type="button" aria-label="En gång till">↻</button>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
